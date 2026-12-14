@@ -168,6 +168,35 @@ input:focus{border-color:#111}
 .info b{text-decoration:none}
 .info strong{font-weight:400}
 .sheet{opacity:0;transition:opacity .25s ease}
+
+/* Two pages: page 1 (illustration cover) + page 2 (plain topic cover), previewed side by side, printed/PDF as 2 pages */
+main{max-width:1000px}
+header{max-width:1000px}
+.stage{width:100%;max-width:none;justify-self:stretch}
+.sheet{container-type:normal;width:1628px;display:flex;gap:40px}
+.pgw{width:794px;flex:none;container-type:inline-size}
+.pgw .page{width:100%;height:1123px}
+.p2{display:block;padding:0;position:relative;--u:calc(100cqw / 794);font-family:"Times New Roman","Noto Serif",Times,serif;color:#000}
+.p2 > *{position:absolute;margin:0}
+.p2 .logo2{height:calc(72 * var(--u));width:auto;left:50%;transform:translateX(-50%);top:calc(95 * var(--u))}
+.p2 .t2{left:0;right:0;top:calc(203 * var(--u));text-align:center;font-weight:700;font-size:calc(24.5 * var(--u));line-height:calc(32.5 * var(--u))}
+.p2 .tp{left:calc(96 * var(--u));width:calc(600 * var(--u));top:calc(384 * var(--u));font-size:calc(16.5 * var(--u));line-height:calc(22 * var(--u))}
+.p2 .dt{left:calc(96 * var(--u));width:calc(600 * var(--u));top:calc(469 * var(--u));font-size:calc(16.5 * var(--u));line-height:calc(22 * var(--u))}
+.p2 .f2{left:calc(127 * var(--u));top:calc(775 * var(--u));font-size:calc(16 * var(--u));line-height:calc(20 * var(--u));white-space:nowrap}
+.p2 .b2{left:calc(485 * var(--u));top:calc(777 * var(--u));width:calc(290 * var(--u));font-size:calc(16 * var(--u));line-height:calc(18.5 * var(--u))}
+.p2 b{display:block;font-weight:700;margin-bottom:calc(5 * var(--u))}
+.p2 .amp2{display:block;margin:calc(4 * var(--u)) 0}
+.p2 .val{min-width:0;padding:0;word-break:break-word}
+.sub{margin:16px 0 8px}
+@media(max-width:700px){
+  .stage{width:100%;max-width:none;margin:0}
+}
+@media print{
+  .sheet{display:block;width:210mm}
+  .pgw{width:210mm;break-after:page;page-break-after:always}
+  .pgw:last-child{break-after:auto;page-break-after:auto}
+  .pgw .page{width:210mm;height:297mm}
+}
 </style>
 </head>
 <body>
@@ -187,16 +216,21 @@ input:focus{border-color:#111}
         <div class="field"><label for="sem">Semester</label><input id="sem" data-out="pSem"></div>
       </div>
       <div class="field"><label for="ses">Section</label><input id="ses" data-out="pSes"></div>
+      <h2 class="sub">Topic details</h2>
+      <div class="row">
+        <div class="field"><label for="tno">Topic No.</label><input id="tno" data-out="pTopNo"></div>
+        <div class="field"><label for="dsub">Date of Submission</label><input id="dsub" data-out="pDate"></div>
+      </div>
+      <div class="field"><label for="tname">Topic Name</label><input id="tname" data-out="pTopName"></div>
       <div class="actions">
         <button type="button" id="btnPdf">Download PDF</button>
-        <button type="button" id="btnImg">Download Image</button>
         <button type="button" class="ghost" onclick="resetAll()">Reset</button>
       </div>
     </form>
   </aside>
 
   <section class="stage" id="stage" aria-label="Cover page preview"><div class="sheet" id="sheet">
-    <div class="page">
+    <div class="pgw"><div class="page">
       <img class="logo" src="logo.png" alt="University logo">
       <div class="ctitle">
         <div class="code">CE 100</div>
@@ -215,34 +249,56 @@ input:focus{border-color:#111}
         </div>
         <div class="col by">
           <b>Prepared By</b>
-          <div>Name of Student: <span class="val" id="pSName"></span></div>
-          <div>Student ID: <span class="val" id="pSID"></span></div>
-          <div>Year: <span class="val" id="pYear"></span></div>
-          <div>Semester: <span class="val" id="pSem"></span></div>
-          <div>Section: <span class="val" id="pSes"></span></div>
+          <div>Name of Student: <span class="val pSName"></span></div>
+          <div>Student ID: <span class="val pSID"></span></div>
+          <div>Year: <span class="val pYear"></span></div>
+          <div>Semester: <span class="val pSem"></span></div>
+          <div>Section: <span class="val pSes"></span></div>
         </div>
       </div>
-    </div></div></section>
+    </div></div><div class="pgw"><div class="page p2">
+      <img class="logo2" src="logo.png" alt="University logo">
+      <div class="t2"><div>CE 100</div><div>Civil Engineering Drawing Sessional</div></div>
+      <div class="tp"><div>Topic No. : <span class="val pTopNo"></span></div><div>Topic Name: <span class="val pTopName"></span></div></div>
+      <div class="dt">Date of Submission: <span class="val pDate"></span></div>
+      <div class="f2">
+        <b>Prepared For</b>
+        <div>Name of Course Teacher: Mr. Raisul Islam Shuvo</div>
+        <div>Designation: Lecturer</div>
+        <span class="amp2">&amp;</span>
+        <div>Name of Course Teacher: Mr. Biprajit Podder</div>
+        <div>Designation: Lecturer</div>
+      </div>
+      <div class="b2">
+        <b>Prepared By</b>
+        <div>Name of Student: <span class="val pSName"></span></div>
+        <div>Student ID: <span class="val pSID"></span></div>
+        <div>Year: <span class="val pYear"></span></div>
+        <div>Semester: <span class="val pSem"></span></div>
+        <div>Section: <span class="val pSes"></span></div>
+      </div>
+    </div></div></div></section>
 </main>
 
 <script>
 const form = document.getElementById('form');
 function render(){
   form.querySelectorAll('[data-out]').forEach(el=>{
-    const t = document.getElementById(el.dataset.out);
-    if (t.textContent !== el.value){
-      t.textContent = el.value;
-      t.classList.remove('blink');
-      void t.offsetWidth;
-      t.classList.add('blink');
-    }
+    document.querySelectorAll('#sheet .' + el.dataset.out).forEach(t=>{
+      if (t.textContent !== el.value){
+        t.textContent = el.value;
+        t.classList.remove('blink');
+        void t.offsetWidth;
+        t.classList.add('blink');
+      }
+    });
   });
 }
 form.addEventListener('input', render);
 function resetAll(){ form.reset(); render(); }
 function fit(){
   var st=document.getElementById('stage'), sh=document.getElementById('sheet');
-  var s=st.clientWidth/794;
+  var s=st.clientWidth/1628;
   sh.style.transform='scale('+s+')';
   sh.style.marginBottom=(-1123*(1-s))+'px';
   sh.style.opacity='1';
@@ -251,7 +307,7 @@ window.addEventListener('resize',fit);
 fit();
 
 var dl = null;
-var btnPdf = document.getElementById('btnPdf'), btnImg = document.getElementById('btnImg');
+var btnPdf = document.getElementById('btnPdf');
 var note = document.createElement('p'); note.className = 'hint'; note.id = 'dlNote';
 form.appendChild(note);
 function say(m){ note.textContent = m || ''; }
@@ -270,20 +326,18 @@ async function libs(needPdf){
   if (!window.html2canvas) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
   if (needPdf && !window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
 }
-async function capture(){
-  var src = document.getElementById('sheet');
+async function capture(idx){
+  var src = document.querySelectorAll('#sheet .pgw')[idx];
   var holder = document.createElement('div');
   holder.className = 'capture';
   holder.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;height:1123px;background:#fff';
   var clone = src.cloneNode(true);
-  clone.removeAttribute('id');
-  clone.style.transform = 'none';
-  clone.style.marginBottom = '0';
   holder.appendChild(clone);
   document.body.appendChild(holder);
   try {
     var oi = document.querySelector('#sheet .illus');
     var ci = clone.querySelector('.illus');
+    if (ci) {
     var box = document.createElement('div');
     box.style.cssText = 'width:94%;align-self:center;flex:1 1 0;min-height:0;margin:3cqw 0 4cqw;display:flex;align-items:center;justify-content:center;overflow:hidden';
     ci.parentNode.replaceChild(box, ci);
@@ -296,6 +350,7 @@ async function capture(){
     ni.style.cssText = 'display:block;flex:none;width:' + w + 'px;height:' + h + 'px';
     box.appendChild(ni);
     try { await ni.decode(); } catch(e) {}
+    }
     return await html2canvas(clone, {scale:2.5, backgroundColor:'#ffffff', useCORS:true, logging:false, width:794, height:1123, windowWidth:794});
   } finally { holder.remove(); }
 }
@@ -310,32 +365,25 @@ async function deliver(blob, name){
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
 }
-function busy(b){ btnPdf.disabled = b; btnImg.disabled = b; say(b ? 'Preparing file...' : ''); }
+function busy(b){ btnPdf.disabled = b; say(b ? 'Preparing file...' : ''); }
 function fail(e){
   if (e && e.code === 'declined') { say(''); return; }
   if (e && e.code === 'host_unavailable') { say('Saving is not supported in this app. Open the page in a browser to download.'); return; }
   say('Download failed. Please try again.');
 }
-btnImg.addEventListener('click', async function(){
-  busy(true);
-  try {
-    await libs(false);
-    var c = await capture();
-    var blob = await new Promise(function(r){ c.toBlob(r, 'image/png'); });
-    await deliver(blob, fname('png'));
-    say('');
-  } catch(e){ fail(e); } finally { btnPdf.disabled = false; btnImg.disabled = false; }
-});
 btnPdf.addEventListener('click', async function(){
   busy(true);
   try {
     await libs(true);
-    var c = await capture();
     var pdf = new window.jspdf.jsPDF({unit:'mm', format:'a4', orientation:'portrait'});
-    pdf.addImage(c.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, 297);
+    for (var i = 0; i < 2; i++) {
+      var c = await capture(i);
+      if (i) pdf.addPage();
+      pdf.addImage(c.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, 297);
+    }
     await deliver(pdf.output('blob'), fname('pdf'));
     say('');
-  } catch(e){ fail(e); } finally { btnPdf.disabled = false; btnImg.disabled = false; }
+  } catch(e){ fail(e); } finally { btnPdf.disabled = false; }
 });
 </script>
 </body>
