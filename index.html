@@ -236,7 +236,7 @@ header{max-width:1000px}
     <div class="pgw"><div class="page">
       <img class="logo" src="logo.png" alt="University logo">
       <div class="ctitle">
-        <div class="code">CE 100</div>
+        <div class="code">CE 1100</div>
         <div class="name">Civil Engineering Drawing Sessional</div>
         <div class="term">Spring 2026</div>
       </div>
@@ -261,7 +261,7 @@ header{max-width:1000px}
       </div>
     </div></div><div class="pgw"><div class="page p2">
       <img class="logo2" src="logo.png" alt="University logo">
-      <div class="t2"><div>CE 100</div><div>Civil Engineering Drawing Sessional</div></div>
+      <div class="t2"><div>CE 1100</div><div>Civil Engineering Drawing Sessional</div></div>
       <div class="tp"><div>Topic No. : <span class="val pTopNo"></span></div><div>Topic Name: <span class="val pTopName"></span></div></div>
       <div class="dt">Date of Submission: <span class="val pDate"></span></div>
       <div class="f2">
@@ -359,7 +359,7 @@ async function capture(idx){
 }
 function fname(ext){
   var id = document.getElementById('sid').value.trim().replace(/[^A-Za-z0-9_-]+/g,'-');
-  return 'CE100-cover' + (id ? '-' + id : '') + '.' + ext;
+  return 'CE1100-cover' + (id ? '-' + id : '') + '.' + ext;
 }
 async function deliver(blob, name){
   if (dl) { await dl.save({filename:name, data:blob}); return; }
