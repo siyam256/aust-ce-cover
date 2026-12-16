@@ -200,6 +200,15 @@ header{max-width:1000px}
   .pgw .page{width:210mm;height:297mm}
 }
 .col.by{border-left:0}
+
+/* Smaller Prepared For / Prepared By; page 2 moved left; student details never wrap */
+.info{font-size:1.75cqw}
+.info b{font-size:1.95cqw}
+.amp{font-size:1.75cqw}
+.col.by,.p2 .b2{white-space:nowrap;min-width:0}
+.p2 .tp,.p2 .dt{left:calc(62 * var(--u));width:calc(670 * var(--u))}
+.p2 .f2{left:calc(62 * var(--u));font-size:calc(13.5 * var(--u));line-height:calc(19 * var(--u))}
+.p2 .b2{left:calc(410 * var(--u));width:calc(350 * var(--u));font-size:calc(13.5 * var(--u));line-height:calc(18 * var(--u))}
 </style>
 </head>
 <body>
@@ -298,7 +307,17 @@ function render(){
   });
 }
 form.addEventListener('input', render);
-function resetAll(){ form.reset(); render(); }
+/* very long names: shrink that block just enough to stay on one line */
+function fitNames(){
+  document.querySelectorAll('#sheet .col.by, #sheet .b2').forEach(box=>{
+    box.style.fontSize='';
+    var px=parseFloat(getComputedStyle(box).fontSize), min=px*0.6;
+    while(box.scrollWidth>box.clientWidth && px>min){ px-=0.25; box.style.fontSize=px+'px'; }
+  });
+}
+form.addEventListener('input', fitNames);
+
+function resetAll(){ form.reset(); render(); fitNames(); }
 function fit(){
   var st=document.getElementById('stage'), sh=document.getElementById('sheet');
   var s=st.clientWidth/1628;
